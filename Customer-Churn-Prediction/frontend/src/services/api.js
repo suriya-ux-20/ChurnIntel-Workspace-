@@ -10,25 +10,32 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 30000,
 });
 
-// Response interceptor for consistent error extraction
+function formatErrorValue(value) {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map(formatErrorValue).join(', ');
+  if (value && typeof value === 'object') {
+    return Object.entries(value)
+      .map(([k, v]) => `${k}: ${formatErrorValue(v)}`)
+      .join(' | ');
+  }
+  return String(value ?? '');
+}
+
+// Response interceptor for consistent, human-readable error extraction
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    const details = error.response?.data?.details;
-    let detailMsg = '';
-    if (details && typeof details === 'object') {
-      detailMsg = Object.entries(details)
-        .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`)
-        .join(' | ');
-    }
-    const baseMsg =
-      error.response?.data?.error ||
-      error.response?.data?.message ||
-      error.message ||
+    const payload = error.response?.data;
+    const detailMsg = payload?.details ? formatErrorValue(payload.details) : '';
+    const rawBase =
+      payload?.error ??
+      payload?.message ??
+      error.message ??
       'An unexpected network error occurred.';
+    const baseMsg = formatErrorValue(rawBase);
     return Promise.reject(new Error(detailMsg ? `${baseMsg} (${detailMsg})` : baseMsg));
   }
 );

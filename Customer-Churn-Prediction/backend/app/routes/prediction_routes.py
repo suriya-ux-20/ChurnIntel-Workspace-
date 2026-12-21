@@ -14,13 +14,14 @@ def predict():
     if not request.is_json:
         return api_error(message="Request content-type must be application/json", status_code=400)
 
-    data = request.get_json()
-    if not data:
-        return api_error(message="No input data provided", status_code=400)
+    data = request.get_json(silent=True)
+    if not data or not isinstance(data, dict):
+        return api_error(message="No valid JSON input object provided", status_code=400)
 
     prediction_service = current_app.prediction_service
+    thresholds = current_app.config.get("RISK_THRESHOLDS")
     try:
-        result = prediction_service.predict_and_save(data)
+        result = prediction_service.predict_and_save(data, thresholds=thresholds)
         return api_response(data=result, message="Prediction computed successfully")
     except ValueError as val_err:
         return api_error(message="Validation failed", status_code=422, details=val_err.args[0])
@@ -34,15 +35,16 @@ def predict_batch():
     if not request.is_json:
         return api_error(message="Request content-type must be application/json", status_code=400)
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
     customers = data.get("customers", []) if isinstance(data, dict) else data
 
     if not isinstance(customers, list) or len(customers) == 0:
         return api_error(message="'customers' must be a non-empty list of customer records", status_code=400)
 
     model_service = current_app.model_service
+    thresholds = current_app.config.get("RISK_THRESHOLDS")
     try:
-        results = model_service.predict_batch(customers)
+        results = model_service.predict_batch(customers, thresholds=thresholds)
         return api_response(data=results, message=f"Batch prediction completed for {len(results)} customers")
     except Exception as e:
         logger.error(f"Batch inference error: {e}")

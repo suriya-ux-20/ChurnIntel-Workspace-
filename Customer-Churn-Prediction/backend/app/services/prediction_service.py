@@ -13,12 +13,12 @@ class PredictionService:
         self.db_path = db_path
         self.model_service = model_service
 
-    def predict_and_save(self, data: dict) -> dict:
+    def predict_and_save(self, data: dict, thresholds: dict = None) -> dict:
         validated_data, errors = validate_prediction_input(data)
         if errors:
             raise ValueError(errors)
 
-        result = self.model_service.predict(validated_data)
+        result = self.model_service.predict(validated_data, thresholds=thresholds)
 
         # Persist to predictions table
         try:
