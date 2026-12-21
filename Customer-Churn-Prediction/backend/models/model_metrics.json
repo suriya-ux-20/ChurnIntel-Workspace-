@@ -1,0 +1,222 @@
+{
+  "best_model_name": "Logistic Regression",
+  "evaluation": {
+    "accuracy": 0.8148,
+    "precision": 0.7124,
+    "recall": 0.7044,
+    "f1_score": 0.7084,
+    "roc_auc": 0.8723,
+    "confusion_matrix": {
+      "true_negative": 831,
+      "false_positive": 128,
+      "false_negative": 133,
+      "true_positive": 317
+    },
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0052,
+        "tpr": 0.1311
+      },
+      {
+        "fpr": 0.0136,
+        "tpr": 0.2333
+      },
+      {
+        "fpr": 0.0198,
+        "tpr": 0.3
+      },
+      {
+        "fpr": 0.0292,
+        "tpr": 0.3333
+      },
+      {
+        "fpr": 0.0386,
+        "tpr": 0.4311
+      },
+      {
+        "fpr": 0.0542,
+        "tpr": 0.4733
+      },
+      {
+        "fpr": 0.0605,
+        "tpr": 0.5044
+      },
+      {
+        "fpr": 0.073,
+        "tpr": 0.5356
+      },
+      {
+        "fpr": 0.0824,
+        "tpr": 0.58
+      },
+      {
+        "fpr": 0.0928,
+        "tpr": 0.6044
+      },
+      {
+        "fpr": 0.1043,
+        "tpr": 0.6289
+      },
+      {
+        "fpr": 0.1137,
+        "tpr": 0.6667
+      },
+      {
+        "fpr": 0.1314,
+        "tpr": 0.6933
+      },
+      {
+        "fpr": 0.146,
+        "tpr": 0.72
+      },
+      {
+        "fpr": 0.1554,
+        "tpr": 0.7356
+      },
+      {
+        "fpr": 0.1731,
+        "tpr": 0.7578
+      },
+      {
+        "fpr": 0.1981,
+        "tpr": 0.7822
+      },
+      {
+        "fpr": 0.2086,
+        "tpr": 0.8
+      },
+      {
+        "fpr": 0.2273,
+        "tpr": 0.8222
+      },
+      {
+        "fpr": 0.245,
+        "tpr": 0.8378
+      },
+      {
+        "fpr": 0.2596,
+        "tpr": 0.8511
+      },
+      {
+        "fpr": 0.2774,
+        "tpr": 0.8667
+      },
+      {
+        "fpr": 0.3034,
+        "tpr": 0.88
+      },
+      {
+        "fpr": 0.3274,
+        "tpr": 0.9
+      },
+      {
+        "fpr": 0.3837,
+        "tpr": 0.9133
+      },
+      {
+        "fpr": 0.4526,
+        "tpr": 0.9289
+      },
+      {
+        "fpr": 0.4984,
+        "tpr": 0.9489
+      },
+      {
+        "fpr": 0.5631,
+        "tpr": 0.9622
+      },
+      {
+        "fpr": 0.6423,
+        "tpr": 0.9756
+      },
+      {
+        "fpr": 0.7685,
+        "tpr": 0.9889
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "feature_importances": [
+      {
+        "feature": "contract_Two year",
+        "importance": -2.7277
+      },
+      {
+        "feature": "contract_One year",
+        "importance": -2.1058
+      },
+      {
+        "feature": "tenure",
+        "importance": -0.9462
+      },
+      {
+        "feature": "tech_support_Yes",
+        "importance": -0.8253
+      },
+      {
+        "feature": "online_security_Yes",
+        "importance": -0.6858
+      },
+      {
+        "feature": "payment_method_Electronic check",
+        "importance": 0.6038
+      },
+      {
+        "feature": "internet_service_Fiber optic",
+        "importance": 0.5923
+      },
+      {
+        "feature": "senior_citizen_1",
+        "importance": 0.3583
+      },
+      {
+        "feature": "dependents_Yes",
+        "importance": -0.3399
+      },
+      {
+        "feature": "monthly_charges",
+        "importance": 0.3201
+      },
+      {
+        "feature": "total_charges",
+        "importance": 0.2628
+      },
+      {
+        "feature": "payment_method_Mailed check",
+        "importance": 0.136
+      }
+    ]
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.8148,
+      "precision": 0.7124,
+      "recall": 0.7044,
+      "f1_score": 0.7084,
+      "roc_auc": 0.8723
+    },
+    "Random Forest": {
+      "accuracy": 0.802,
+      "precision": 0.7187,
+      "recall": 0.6244,
+      "f1_score": 0.6683,
+      "roc_auc": 0.8579
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.7984,
+      "precision": 0.6904,
+      "recall": 0.6689,
+      "f1_score": 0.6795,
+      "roc_auc": 0.8597
+    }
+  },
+  "sample_size": 7043,
+  "train_size": 5634,
+  "test_size": 1409
+}
